@@ -1,6 +1,6 @@
 :host {
   display: block;
-  width: 340px;
+  width: 100%;
 }
 
 .card {
@@ -26,11 +26,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 160px;
+  height: clamp(120px, 30vw, 160px);
 }
 
 .card-emoji {
-  font-size: 72px;
+  font-size: clamp(48px, 12vw, 72px);
 }
 
 .card-body {
@@ -38,10 +38,10 @@
 }
 
 .description {
-  height: 72px;
+  min-height: 72px;
   margin: 0 0 14px;
   overflow: hidden;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--color-muted);
 }
 
@@ -55,7 +55,7 @@
   line-height: 1;
   color: var(--color-primary);
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--color-favorite-bg);
   border: none;
   border-radius: 50%;
 

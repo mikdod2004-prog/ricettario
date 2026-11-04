@@ -1,0 +1,24 @@
+# Regole del Progetto
+
+## Stack Tecnologico
+- Angular 21 con componenti standalone
+- TypeScript 5.9+
+- SCSS per i fogli di stile
+- npm come package manager
+- non utilizzare mai il terminare
+
+## Convenzioni di Naming
+- File e variabili in inglese
+- Contenuti (testi) in italiano
+- Componenti: PascalCase (es. RecipeCard)
+- Servizi: nome + Service (es. RecipeService)
+- Interfacce: PascalCase con suffisso Interface (es. RecipeInterface)
+
+## Struttura del Progetto
+- `src/` - Codice sorgente principale
+- `src/app/` - Componenti e logica dell'app
+- `src/models/` - Tipi e interfacce
+- `src/services/` - Logica business
+- `src/components/` - Componenti riutilizzabili
+- `src/pages/` - Componenti pagina
+- `src/styles.scss` - Stili globali
