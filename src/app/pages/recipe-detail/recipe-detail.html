@@ -1,28 +1,28 @@
 @if (recipe(); as r) {
-  <a class="back-link" routerLink="/ricette">← Torna alle ricette</a>
+  <a class="back-link" routerLink="/ricette">{{ t('detail.back') }}</a>
 
   <section class="hero" [style.background]="r.color">
     <span class="hero-emoji">{{ r.emoji }}</span>
     <div class="hero-text">
-      <span class="badge">{{ categoryLabels[r.category] }}</span>
+      <span class="badge">{{ categoryLabel(r.category) }}</span>
       <h1>{{ r.title }}</h1>
       <p class="hero-description">{{ r.description }}</p>
       <ul class="meta">
-        <li>Tempo: {{ r.minutes }} min</li>
-        <li>Porzioni: {{ r.servings }}</li>
-        <li>Difficoltà: {{ difficultyLabels[r.difficulty] }}</li>
+        <li>{{ tf('detail.time', { n: r.minutes }) }}</li>
+        <li>{{ tf('detail.servings', { n: r.servings }) }}</li>
+        <li>{{ tf('detail.difficulty', { n: difficultyLabel(r.difficulty) }) }}</li>
       </ul>
-      <p class="published">Pubblicata il {{ r.publishedAt | date: 'd MMMM y' }}</p>
+      <p class="published">{{ t('detail.published') }} {{ r.publishedAt | date: 'longDate' : undefined : locale() }}</p>
       <button type="button" class="button" [class.secondary]="isFavorite()" (click)="toggleFavorite()">
-        {{ isFavorite() ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti' }}
+        {{ isFavorite() ? t('detail.removeFavorite') : t('detail.addFavorite') }}
       </button>
     </div>
   </section>
 
   <div class="columns">
     <section class="ingredients">
-      <h2>Ingredienti</h2>
-      <p class="servings-note">Quantità per {{ r.servings }} persone</p>
+      <h2>{{ t('detail.ingredients') }}</h2>
+      <p class="servings-note">{{ tf('detail.servingsNote', { n: r.servings }) }}</p>
       <ul>
         @for (ingredient of r.ingredients; track ingredient.name) {
           <li>
@@ -34,7 +34,7 @@
     </section>
 
     <section class="steps">
-      <h2>Preparazione</h2>
+      <h2>{{ t('detail.steps') }}</h2>
       <ol>
         @for (step of r.steps; track $index) {
           <li>{{ step }}</li>
@@ -44,8 +44,9 @@
   </div>
 } @else {
   <div class="empty-state">
-    <h1>Ricetta non trovata</h1>
-    <p>La ricetta che cerchi non esiste o è stata rimossa.</p>
-    <a class="button" routerLink="/ricette">Torna all’elenco</a>
+    <h1>{{ t('detail.notFoundTitle') }}</h1>
+    <p>{{ t('detail.notFoundMessage') }}</p>
+    <a class="button" routerLink="/ricette">{{ t('detail.backToList') }}</a>
   </div>
 }
+

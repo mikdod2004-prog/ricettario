@@ -1,5 +1,6 @@
 <div class="empty-state">
-  <h1>Pagina non trovata</h1>
-  <p>L’indirizzo che hai aperto non esiste. Torna al catalogo per continuare a sfogliare le ricette.</p>
-  <a class="button" routerLink="/ricette">Vai alle ricette</a>
+  <h1>{{ t('notFound.title') }}</h1>
+  <p>{{ t('notFound.message') }}</p>
+  <a class="button" routerLink="/ricette">{{ t('notFound.goToList') }}</a>
 </div>
+

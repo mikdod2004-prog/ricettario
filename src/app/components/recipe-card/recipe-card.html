@@ -4,13 +4,13 @@
       <span class="card-emoji">{{ recipe().emoji }}</span>
     </div>
     <div class="card-body">
-      <span class="badge">{{ categoryLabels[recipe().category] }}</span>
+      <span class="badge">{{ categoryLabel(recipe().category) }}</span>
       <h3>{{ recipe().title }}</h3>
       <p class="description">{{ recipe().description }}</p>
       <ul class="meta">
-        <li>{{ recipe().minutes }} min</li>
-        <li>{{ recipe().servings }} porzioni</li>
-        <li>{{ difficultyLabels[recipe().difficulty] }}</li>
+        <li>{{ tf('card.minutes', { n: recipe().minutes }) }}</li>
+        <li>{{ tf('card.servings', { n: recipe().servings }) }}</li>
+        <li>{{ difficultyLabel(recipe().difficulty) }}</li>
       </ul>
     </div>
   </a>
@@ -19,9 +19,10 @@
     class="favorite"
     [class.active]="isFavorite()"
     [attr.aria-pressed]="isFavorite()"
-    [attr.aria-label]="isFavorite() ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'"
+    [attr.aria-label]="isFavorite() ? t('card.removeFavorite') : t('card.addFavorite')"
     (click)="toggleFavorite()"
   >
     {{ isFavorite() ? '♥' : '♡' }}
   </button>
 </article>
+

@@ -22,15 +22,17 @@ export interface Recipe {
   steps: string[];
 }
 
-export const CATEGORY_LABELS: Record<Category, string> = {
-  antipasti: 'Antipasti',
-  primi: 'Primi piatti',
-  secondi: 'Secondi piatti',
-  dolci: 'Dolci',
+/** Le etichette di categoria e difficoltà sono chiavi di traduzione. */
+export const CATEGORY_KEYS: Record<Category, string> = {
+  antipasti: 'category.antipasti',
+  primi: 'category.primi',
+  secondi: 'category.secondi',
+  dolci: 'category.dolci',
 };
 
-export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  facile: 'Facile',
-  media: 'Media',
-  difficile: 'Difficile',
+export const DIFFICULTY_KEYS: Record<Difficulty, string> = {
+  facile: 'difficulty.facile',
+  media: 'difficulty.media',
+  difficile: 'difficulty.difficile',
 };
+
