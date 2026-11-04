@@ -6,6 +6,51 @@
   --color-primary: #c2410c;
   --color-primary-dark: #9a3412;
   --color-border: #eadccf;
+  --color-badge-bg: #ffe8d6;
+  --color-badge-text: #9a3412;
+  --color-header-bg: #ffffff;
+  --color-footer-bg: #2b2420;
+  --color-footer-text: #e9dfd5;
+  --color-favorite-bg: rgba(255, 255, 255, 0.92);
+  --color-focus: #c2410c;
+}
+
+/* Tema scuro: scelto dall'utente con [data-theme='dark'] oppure
+   ereditato dalle preferenze di sistema quando l'utente non ha scelto. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #1c1714;
+    --color-surface: #2b2420;
+    --color-text: #f2e9e1;
+    --color-muted: #b3a498;
+    --color-primary: #ff8a4c;
+    --color-primary-dark: #e8733a;
+    --color-border: #4a3f36;
+    --color-badge-bg: #4a2c14;
+    --color-badge-text: #ffb98a;
+    --color-header-bg: #241e1a;
+    --color-footer-bg: #141010;
+    --color-footer-text: #d8c9bc;
+    --color-favorite-bg: rgba(43, 36, 32, 0.92);
+    --color-focus: #ff8a4c;
+  }
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #1c1714;
+  --color-surface: #2b2420;
+  --color-text: #f2e9e1;
+  --color-muted: #b3a498;
+  --color-primary: #ff8a4c;
+  --color-primary-dark: #e8733a;
+  --color-border: #4a3f36;
+  --color-badge-bg: #4a2c14;
+  --color-badge-text: #ffb98a;
+  --color-header-bg: #241e1a;
+  --color-footer-bg: #141010;
+  --color-footer-text: #d8c9bc;
+  --color-favorite-bg: rgba(43, 36, 32, 0.92);
+  --color-focus: #ff8a4c;
 }
 
 * {
@@ -44,14 +89,37 @@ a {
   color: var(--color-primary);
 }
 
+/* Focus visibile e coerente per la navigazione da tastiera. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Link "salta al contenuto" per la navigazione da tastiera. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--color-primary);
+  border-radius: 0 0 8px 8px;
+
+  &:focus {
+    top: 0;
+  }
+}
+
 .container {
-  width: 1140px;
-  margin: 0 auto;
+  width: min(100% - 2.5rem, 71.25rem);
+  margin-inline: auto;
 }
 
 .page-intro {
   margin: 0 0 28px;
-  font-size: 19px;
+  font-size: 1.1875rem;
   color: var(--color-muted);
 }
 
@@ -59,34 +127,46 @@ a {
   display: inline-block;
   padding: 4px 12px;
   margin-bottom: 10px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: var(--color-primary-dark);
-  background: #ffe8d6;
+  color: var(--color-badge-text);
+  background: var(--color-badge-bg);
   border-radius: 999px;
 }
 
 .meta {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   padding: 0;
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--color-muted);
   list-style: none;
 }
 
 .recipe-grid {
   display: grid;
-  grid-template-columns: repeat(3, 340px);
-  gap: 30px;
-  justify-content: center;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 3vw, 1.875rem);
+}
+
+@media (max-width: 1023px) {
+  .recipe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .empty-state {
-  padding: 48px;
+  padding: 48px 24px;
   text-align: center;
   background: var(--color-surface);
   border: 1px dashed var(--color-border);
@@ -94,16 +174,17 @@ a {
 
   p {
     margin: 0 0 16px;
-    font-size: 18px;
+    font-size: 1.125rem;
     color: var(--color-muted);
   }
 }
 
 .button {
   display: inline-block;
-  padding: 12px 24px;
+  min-height: 44px;
+  padding: 10px 24px;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   color: #ffffff;
   text-decoration: none;
@@ -112,7 +193,8 @@ a {
   border: none;
   border-radius: 8px;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background: var(--color-primary-dark);
   }
 
@@ -121,7 +203,8 @@ a {
     background: transparent;
     border: 2px solid var(--color-primary);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: #ffffff;
       background: var(--color-primary);
     }
@@ -129,11 +212,24 @@ a {
 }
 
 .prose {
-  width: 760px;
+  max-width: 47.5rem;
 
   p {
     margin: 0 0 18px;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.7;
   }
 }
+
+h1 {
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 1.75rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.375rem);
+}
+

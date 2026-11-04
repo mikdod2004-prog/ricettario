@@ -1,36 +1,42 @@
-<h1>Tutte le ricette</h1>
-<p class="page-intro">Cerca tra le ricette della tradizione italiana e salva le tue preferite.</p>
+<h1>{{ t('list.pageTitle') }}</h1>
+<p class="page-intro">{{ t('list.intro') }}</p>
 
 <form class="filters" (submit)="$event.preventDefault()">
   <input
     type="search"
     class="search"
-    placeholder="Cerca una ricetta o un ingrediente..."
-    aria-label="Cerca una ricetta"
+    [placeholder]="t('search.placeholder')"
+    [attr.aria-label]="t('search.aria')"
     [value]="query()"
     (input)="onQueryInput($event)"
   />
 
-  <select aria-label="Filtra per categoria" (change)="onCategoryChange($event)">
-    <option value="" [selected]="category() === ''">Tutte le categorie</option>
-    @for (item of categories; track item.value) {
+  <select [attr.aria-label]="t('filter.category')" (change)="onCategoryChange($event)">
+    <option value="" [selected]="category() === ''">{{ t('filter.allCategories') }}</option>
+    @for (item of categories(); track item.value) {
       <option [value]="item.value" [selected]="item.value === category()">{{ item.label }}</option>
     }
   </select>
 
-  <select aria-label="Filtra per difficoltà" (change)="onDifficultyChange($event)">
-    <option value="" [selected]="difficulty() === ''">Ogni difficoltà</option>
-    @for (item of difficulties; track item.value) {
+  <select [attr.aria-label]="t('filter.difficulty')" (change)="onDifficultyChange($event)">
+    <option value="" [selected]="difficulty() === ''">{{ t('filter.allDifficulties') }}</option>
+    @for (item of difficulties(); track item.value) {
       <option [value]="item.value" [selected]="item.value === difficulty()">{{ item.label }}</option>
     }
   </select>
 
+  <select class="sort" [attr.aria-label]="t('sort.label')" (change)="onSortChange($event)">
+    @for (option of sortOptions; track option.value) {
+      <option [value]="option.value" [selected]="option.value === sortBy()">{{ t(option.key) }}</option>
+    }
+  </select>
+
   @if (hasFilters()) {
-    <button type="button" class="button secondary" (click)="resetFilters()">Azzera filtri</button>
+    <button type="button" class="button secondary" (click)="resetFilters()">{{ t('filter.clear') }}</button>
   }
 </form>
 
-<p class="results">{{ resultsLabel() }}</p>
+<p class="results" role="status" aria-live="polite">{{ resultsLabel() }}</p>
 
 @if (filteredRecipes().length > 0) {
   <div class="recipe-grid">
@@ -40,7 +46,8 @@
   </div>
 } @else {
   <div class="empty-state">
-    <p>Nessuna ricetta corrisponde ai filtri selezionati.</p>
-    <button type="button" class="button" (click)="resetFilters()">Mostra tutte le ricette</button>
+    <p>{{ t('list.empty') }}</p>
+    <button type="button" class="button" (click)="resetFilters()">{{ t('list.showAll') }}</button>
   </div>
 }
+

@@ -7,18 +7,34 @@
 
 .hero {
   display: flex;
-  gap: 48px;
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: center;
-  padding: 40px 48px;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 3rem);
   margin-bottom: 40px;
   border-radius: 18px;
 }
 
 .hero-emoji {
   flex: none;
-  width: 220px;
-  font-size: 140px;
+  width: clamp(6rem, 20vw, 13.75rem);
+  font-size: clamp(4rem, 12vw, 8.75rem);
   text-align: center;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .hero-emoji {
+    width: auto;
+    font-size: clamp(3.5rem, 18vw, 5rem);
+    line-height: 1;
+  }
 }
 
 .hero-description {
@@ -40,8 +56,14 @@
 
 .columns {
   display: grid;
-  grid-template-columns: 380px 700px;
-  gap: 60px;
+  grid-template-columns: minmax(0, 380fr) minmax(0, 700fr);
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+}
+
+@media (max-width: 767px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
 }
 
 .ingredients,
@@ -50,6 +72,17 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 14px;
+}
+
+@media (max-width: 767px) {
+  .ingredients,
+  .steps {
+    padding: 20px 16px;
+  }
+
+  .hero-description {
+    font-size: 1.0625rem;
+  }
 }
 
 .servings-note {

@@ -1,24 +1,74 @@
+<a class="skip-link" href="#main-content">{{ t('skip.main') }}</a>
+
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" routerLink="/ricette">
+    <a class="brand" routerLink="/ricette" (click)="closeMenu()">
       <span class="brand-icon">🍝</span>
-      <span class="brand-name">Il Ricettario</span>
+      <span class="brand-name">{{ t('brand.title') }}</span>
     </a>
-    <nav class="main-nav" aria-label="Navigazione principale">
-      <a routerLink="/ricette" routerLinkActive="active">Ricette</a>
-      <a routerLink="/preferiti" routerLinkActive="active">Preferiti ({{ recipeService.favoritesCount() }})</a>
-      <a routerLink="/chi-siamo" routerLinkActive="active">Chi siamo</a>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        [attr.aria-label]="t('theme.toggle')"
+        (click)="toggleTheme()"
+      >
+        🌓
+      </button>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="main-nav"
+        [attr.aria-label]="t('nav.toggle')"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+    </div>
+
+    <nav id="main-nav" class="main-nav" [class.open]="menuOpen()" [attr.aria-label]="t('nav.aria')">
+      <a routerLink="/ricette" routerLinkActive="active" (click)="closeMenu()">{{ t('nav.recipes') }}</a>
+      <a routerLink="/preferiti" routerLinkActive="active" (click)="closeMenu()">
+        {{ t('nav.favorites') }} ({{ recipeService.favoritesCount() }})
+      </a>
+      <a routerLink="/aggiungi" routerLinkActive="active" (click)="closeMenu()">{{ t('nav.addRecipe') }}</a>
+      <a routerLink="/chi-siamo" routerLinkActive="active" (click)="closeMenu()">{{ t('nav.about') }}</a>
+
+      <div class="language-switch" role="group" [attr.aria-label]="t('lang.aria')">
+        <button
+          type="button"
+          class="language-option"
+          [class.active]="languageService.language() === 'it'"
+          (click)="setLanguage('it')"
+        >
+          IT
+        </button>
+        <button
+          type="button"
+          class="language-option"
+          [class.active]="languageService.language() === 'en'"
+          (click)="setLanguage('en')"
+        >
+          EN
+        </button>
+      </div>
     </nav>
   </div>
 </header>
 
-<main class="container main-content">
+<main id="main-content" class="container main-content" tabindex="-1">
   <router-outlet />
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {{ year }} Il Ricettario. Tutti i diritti riservati.</p>
-    <p>Ricette della tradizione italiana, spiegate passo dopo passo.</p>
+    <p>{{ tf('footer.copyright', { year: year }) }}</p>
+    <p>{{ t('footer.tagline') }}</p>
   </div>
 </footer>
+
