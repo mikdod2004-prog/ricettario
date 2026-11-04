@@ -1,0 +1,183 @@
+<h1>{{ t('form.title') }}</h1>
+<p class="page-intro">{{ t('form.intro') }}</p>
+
+@if (saved()) {
+  <div class="empty-state" role="status">
+    <p><strong>{{ t('form.saved') }}</strong> {{ t('form.savedMessage') }}</p>
+    <div class="saved-actions">
+      <a class="button" routerLink="/ricette">{{ t('form.goToList') }}</a>
+      <button type="button" class="button secondary" (click)="resetForm()">{{ t('form.addAnother') }}</button>
+    </div>
+  </div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    @if (submitted() && form.invalid) {
+      <p class="error-summary" role="alert">{{ t('form.errorSummary') }}</p>
+    }
+
+    <div class="field">
+      <label for="title">{{ t('form.name') }}</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        [placeholder]="t('form.namePlaceholder')"
+        [class.invalid]="isInvalid('title')"
+        [attr.aria-invalid]="isInvalid('title')"
+        [attr.aria-describedby]="isInvalid('title') ? 'title-error' : null"
+      />
+      @if (isInvalid('title')) {
+        <p class="field-error" id="title-error">{{ showError('title') }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">{{ t('form.description') }}</label>
+      <textarea
+        id="description"
+        rows="2"
+        formControlName="description"
+        [placeholder]="t('form.descriptionPlaceholder')"
+        [class.invalid]="isInvalid('description')"
+        [attr.aria-invalid]="isInvalid('description')"
+        [attr.aria-describedby]="isInvalid('description') ? 'description-error' : null"
+      ></textarea>
+      @if (isInvalid('description')) {
+        <p class="field-error" id="description-error">{{ showError('description') }}</p>
+      }
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="category">{{ t('form.category') }}</label>
+        <select id="category" formControlName="category">
+          @for (category of categories; track category) {
+            <option [value]="category">{{ t('category.' + category) }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="difficulty">{{ t('form.difficulty') }}</label>
+        <select id="difficulty" formControlName="difficulty">
+          @for (difficulty of difficulties; track difficulty) {
+            <option [value]="difficulty">{{ t('difficulty.' + difficulty) }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="minutes">{{ t('form.minutes') }}</label>
+        <input
+          id="minutes"
+          type="number"
+          min="1"
+          max="600"
+          formControlName="minutes"
+          [class.invalid]="isInvalid('minutes')"
+          [attr.aria-invalid]="isInvalid('minutes')"
+          [attr.aria-describedby]="isInvalid('minutes') ? 'minutes-error' : null"
+        />
+        @if (isInvalid('minutes')) {
+          <p class="field-error" id="minutes-error">{{ showError('minutes') }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="servings">{{ t('form.servings') }}</label>
+        <input
+          id="servings"
+          type="number"
+          min="1"
+          max="24"
+          formControlName="servings"
+          [class.invalid]="isInvalid('servings')"
+          [attr.aria-invalid]="isInvalid('servings')"
+          [attr.aria-describedby]="isInvalid('servings') ? 'servings-error' : null"
+        />
+        @if (isInvalid('servings')) {
+          <p class="field-error" id="servings-error">{{ showError('servings') }}</p>
+        }
+      </div>
+
+      <div class="field field-emoji">
+        <label for="emoji">{{ t('form.emoji') }}</label>
+        <input id="emoji" type="text" maxlength="4" formControlName="emoji" />
+      </div>
+    </div>
+
+    <fieldset class="repeater" formArrayName="ingredients">
+      <legend>{{ t('form.ingredients') }}</legend>
+      @for (ingredient of ingredients.controls; track $index) {
+        <div class="repeater-row" [formGroupName]="$index">
+          <div class="repeater-field">
+            <label for="ingredient-name-{{ $index }}">{{ t('form.ingredientName') }}</label>
+            <input
+              id="ingredient-name-{{ $index }}"
+              type="text"
+              formControlName="name"
+              [class.invalid]="submitted() && !ingredient.valid"
+              [attr.aria-invalid]="submitted() && !ingredient.valid"
+            />
+          </div>
+          <div class="repeater-field">
+            <label for="ingredient-quantity-{{ $index }}">{{ t('form.ingredientQuantity') }}</label>
+            <input
+              id="ingredient-quantity-{{ $index }}"
+              type="text"
+              formControlName="quantity"
+              [class.invalid]="submitted() && !ingredient.valid"
+              [attr.aria-invalid]="submitted() && !ingredient.valid"
+            />
+          </div>
+          @if (submitted() && !ingredient.valid) {
+            <p class="field-error">{{ ingredientError($index) }}</p>
+          }
+          <button
+            type="button"
+            class="button secondary repeater-remove"
+            (click)="removeIngredient($index)"
+            [disabled]="ingredients.length === 1"
+            [attr.aria-label]="t('form.removeIngredient')"
+          >
+            ✕
+          </button>
+        </div>
+      }
+      <button type="button" class="button secondary" (click)="addIngredient()">{{ t('form.addIngredient') }}</button>
+    </fieldset>
+
+    <fieldset class="repeater" formArrayName="steps">
+      <legend>{{ t('form.steps') }}</legend>
+      @for (step of steps.controls; track $index) {
+        <div class="repeater-row" [formGroupName]="$index">
+          <div class="repeater-field repeater-field-wide">
+            <label for="step-{{ $index }}">{{ t('form.step') }} {{ $index + 1 }}</label>
+            <textarea
+              id="step-{{ $index }}"
+              rows="2"
+              formControlName="text"
+              [class.invalid]="submitted() && !step.valid"
+              [attr.aria-invalid]="submitted() && !step.valid"
+            ></textarea>
+          </div>
+          @if (submitted() && !step.valid) {
+            <p class="field-error">{{ stepError($index) }}</p>
+          }
+          <button
+            type="button"
+            class="button secondary repeater-remove"
+            (click)="removeStep($index)"
+            [disabled]="steps.length === 1"
+            [attr.aria-label]="t('form.removeStep')"
+          >
+            ✕
+          </button>
+        </div>
+      }
+      <button type="button" class="button secondary" (click)="addStep()">{{ t('form.addStep') }}</button>
+    </fieldset>
+
+    <button type="submit" class="button">{{ t('form.save') }}</button>
+  </form>
+}
