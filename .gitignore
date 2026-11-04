@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Cline
+.clinerules
+
 # System files
 .DS_Store
 Thumbs.db
